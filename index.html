@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico Tributário Avançado</title>
+
+    <!-- Fontes Premium: Poppins e Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Seu arquivo CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Scripts de Bibliotecas Externas -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <!-- Fundo Imagem/Gradiente -->
+    <div class="main-bg"></div>
+    <div class="film-grain"></div>
+
+    <!-- Loader Inteligente Atualizado (GSAP vai controlar a saída dele) -->
+    <div id="loader-overlay" class="loader-overlay">
+        <!-- O Novo Loader CSS animado -->
+        <div class="dank-ass-loader">
+            <div class="row">
+                <div class="arrow up outer outer-18"></div>
+                <div class="arrow down outer outer-17"></div>
+                <div class="arrow up outer outer-16"></div>
+                <div class="arrow down outer outer-15"></div>
+                <div class="arrow up outer outer-14"></div>
+            </div>
+            <div class="row">
+                <div class="arrow up outer outer-1"></div>
+                <div class="arrow down outer outer-2"></div>
+                <div class="arrow up inner inner-6"></div>
+                <div class="arrow down inner inner-5"></div>
+                <div class="arrow up inner inner-4"></div>
+                <div class="arrow down outer outer-13"></div>
+                <div class="arrow up outer outer-12"></div>
+            </div>
+            <div class="row">
+                <div class="arrow down outer outer-3"></div>
+                <div class="arrow up outer outer-4"></div>
+                <div class="arrow down inner inner-1"></div>
+                <div class="arrow up inner inner-2"></div>
+                <div class="arrow down inner inner-3"></div>
+                <div class="arrow up outer outer-11"></div>
+                <div class="arrow down outer outer-10"></div>
+            </div>
+            <div class="row">
+                <div class="arrow down outer outer-5"></div>
+                <div class="arrow up outer outer-6"></div>
+                <div class="arrow down outer outer-7"></div>
+                <div class="arrow up outer outer-8"></div>
+                <div class="arrow down outer outer-9"></div>
+            </div>
+        </div>
+        <div id="loader-text" class="loader-text">Iniciando sistema...</div>
+        <div id="loader-sub" class="loader-sub">Autenticando conexão segura</div>
+    </div>
+
+    <!-- Header -->
+    <header class="hdr">
+        <div class="brand">
+            <img src="https://horto.tutoreanos.com.br/wp-content/uploads/2023/05/logo-tutoreanos.svg" alt="Tutoreanos Consultoria">
+        </div>
+        <div class="header-controls">
+            <div class="sys-info">
+                <span id="sysTime">Carregando...</span>
+                <span class="loc-wrap"><i data-lucide="map-pin" style="width:12px;height:12px;"></i><span id="sysLocText">Buscando local...</span></span>
+            </div>
+            <div class="status-badge">Sistema Ativo</div>
+        </div>
+    </header>
+
+    <div class="main-layout" id="mainLayout">
+        <!-- TEXTOS HERO (Esquerda) -->
+        <div class="hero-section" id="heroTexts">
+            <h1>Descubra exatamente<br>quanto a ineficiência fiscal<br><em>está custando</em> para você.</h1>
+            <p>Cruzamos dados reais da sua operação para revelar o dinheiro que fica na mesa todos os meses e o caminho seguro para otimizar sua carga tributária.</p>
+            <div class="features">
+                <div class="feature-item">
+                    <div class="icon"><i data-lucide="calculator"></i></div>
+                    <div>
+                        <h3>Análise de Margem Real</h3>
+                        <p>Descubra se o custo fiscal está corroendo seu lucro.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon"><i data-lucide="landmark"></i></div>
+                    <div>
+                        <h3>Mapeamento de Estrutura</h3>
+                        <p>Simulação matemática do melhor regime tributário.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon"><i data-lucide="shield-check"></i></div>
+                    <div>
+                        <h3>Relatório Executivo</h3>
+                        <p>Cálculo financeiro dos riscos e dinheiro recuperável.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- APP CONTAINER (Direita / Centro) -->
+        <div class="app-section">
+            <div class="glass-panel" id="glassPanel">
+                <!-- STEP 1: FORMULÁRIO -->
+                <div id="step-form" class="step-container active">
+                    <h2 class="panel-title">Inicie seu diagnóstico</h2>
+                    <p class="panel-sub">Configure seu perfil corporativo para parametrizar o motor de IA.</p>
+
+                    <div class="grid-2">
+                        <div class="input-group"><label>Nome Completo <span>*</span></label><input type="text" id="fn" placeholder="Ex: Ana Souza"></div>
+                        <div class="input-group"><label>Empresa <span>*</span></label><input type="text" id="fe" placeholder="Ex: Souza Comércio Ltda"></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="input-group"><label>E-mail Corporativo <span>*</span></label><input type="email" id="fem" placeholder="ana@empresa.com.br"></div>
+                        <div class="input-group"><label>WhatsApp <span>*</span></label><input type="tel" id="ftel" placeholder="(00) 00000-0000"></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="input-group"><label>Segmento Principal</label>
+                            <select id="fseg">
+                                <option value="">Selecione...</option>
+                                <option>Comércio Varejista</option>
+                                <option>Comércio Atacadista</option>
+                                <option>Indústria</option>
+                                <option>Serviços B2B / Tecnologia</option>
+                                <option>Saúde / Clínicas</option>
+                                <option>Construção Civil</option>
+                                <option>Outro</option>
+                            </select>
+                        </div>
+                        <div class="input-group"><label>É sócio da empresa? <span>*</span></label>
+                            <div class="toggle-group" id="tgSocio">
+                                <div class="toggle-btn" onclick="setToggle('tgSocio', this, 'socio', 'Sim')">Sim</div>
+                                <div class="toggle-btn" onclick="setToggle('tgSocio', this, 'socio', 'Não')">Não</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sep"></div>
+                    <div class="section-lbl"><i data-lucide="bar-chart-3" style="width:16px;height:16px;"></i> Parametrização Financeira Base</div>
+
+                    <div class="grid-2">
+                        <div class="input-group"><label>Faturamento Médio (R$/Mês) <span>*</span></label><input id="ffat" type="number" min="0" oninput="calcPrev()"></div>
+                        <div class="input-group"><label>Margem de Lucro Líquida (%) <span>*</span></label><input id="fmg" type="number" min="0" max="100" oninput="calcPrev()"></div>
+                        <div class="input-group"><label>Carga Tributária Atual (%) <span>*</span></label><input id="fcg" type="number" min="0" oninput="calcPrev()">
+                            <div class="hint">Custo de imposto s/ venda</div>
+                        </div>
+                        <div class="input-group"><label>Regime Atual</label>
+                            <select id="freg">
+                                <option value="">Selecione...</option>
+                                <option>Simples Nacional</option>
+                                <option>Lucro Presumido</option>
+                                <option>Lucro Real</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="fprev" id="fpv" style="display:none;">
+                        <div class="fpi">
+                            <div class="fpitem">
+                                <div class="fpl">Imposto Estimado/Mês</div>
+                                <div class="fpv" id="fpvImp" style="color:var(--risk)">R$ 0</div>
+                            </div>
+                            <div class="fpitem">
+                                <div class="fpl">Lucro Líquido Estimado</div>
+                                <div class="fpv" id="fprec" style="color:var(--ok)">R$ 0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="margin-top: 24px; width: 100%" onclick="iniciar()">
+                        Avançar para Análise Técnica <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- STEP 2: QUIZ -->
+                <div id="step-quiz" class="step-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quiz-progress"></div>
+                    </div>
+                    <h2 class="panel-title" id="quizCatTitle"></h2>
+                    <p class="panel-sub" id="quizCatDesc" style="margin-bottom: 24px;"></p>
+                    <div id="pergs"></div>
+                    <div class="bnav">
+                        <button class="btn btn-outline" id="bant" onclick="etA()"><i data-lucide="arrow-left"></i> Anterior</button>
+                        <button class="btn btn-primary" id="bprx">Avançar <i data-lucide="arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: RESULTADOS -->
+                <div id="step-result" class="step-container">
+                    <div class="glass-dark rhero fu">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; margin-bottom:32px; position: relative; z-index:1;">
+                            <div>
+                                <h2 style="font-family:var(--font-main); font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--orange); margin-bottom:8px;">Relatório Concluído</h2>
+                                <h3 style="font-family:var(--font-alt); font-size:36px; font-weight:900; margin-bottom:8px; letter-spacing:-0.5px;" id="re"></h3>
+                                <div style="display:inline-block; padding:6px 16px; border-radius:20px; font-size:12px; font-weight:700; background:rgba(255,255,255,0.1); text-transform:uppercase; letter-spacing:1px;" id="rbadge"></div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div class="r-score-num" id="rsc">0</div>
+                                <div style="font-size:12px; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:2px; font-weight:700;">Score Fiscal</div>
+                            </div>
+                        </div>
+                        <div id="retapas" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:16px; position:relative; z-index:1;"></div>
+                    </div>
+
+                    <div class="glass-light wcard fu">
+                        <h4><i data-lucide="activity"></i> Raio-X do Fluxo Financeiro Base</h4>
+                        <div id="fsteps"></div>
+                    </div>
+
+                    <div class="glass-dark icard fu">
+                        <h4><i data-lucide="alert-triangle" style="color:var(--risk)"></i> Impacto Financeiro (Perdas por Ineficiência)</h4>
+                        <div class="igrid" id="igrid"></div>
+                    </div>
+
+                    <div class="glass-light wcard fu">
+                        <h4><i data-lucide="trending-up"></i> Simulação de Ganhos com Otimização</h4>
+                        <div class="grid-2" id="sgrid"></div>
+                    </div>
+
+                    <div class="glass-light wcard fu">
+                        <h4><i data-lucide="search"></i> Análise dos Gargalos Críticos</h4>
+                        <div id="glist"></div>
+                    </div>
+
+                    <div class="grid-2 fu" style="margin-bottom: 24px;">
+                        <div class="glass-light" style="padding:24px; margin:0;">
+                            <h4 style="font-family:var(--font-alt); font-size:16px; font-weight:800; text-transform:uppercase; margin-bottom:16px; color:var(--text-dark);">Radar de Risco</h4>
+                            <div style="height:250px;"><canvas id="gr"></canvas></div>
+                        </div>
+                        <div class="glass-light" style="padding:24px; margin:0;">
+                            <h4 style="font-family:var(--font-alt); font-size:16px; font-weight:800; text-transform:uppercase; margin-bottom:16px; color:var(--text-dark);">Score por Pilar</h4>
+                            <div style="height:250px;"><canvas id="gb"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-dark acard fu">
+                        <h4 style="color:var(--orange)"><i data-lucide="shield"></i> Proteção e Recuperação de Valor</h4>
+                        <div class="atit" id="atit"></div>
+                        <p class="adesc" id="adesc"></p>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px;" id="aitems"></div>
+                        <div style="background:rgba(255,255,255,0.05); border-radius:12px; padding:24px; margin-top:24px; font-size:16px; line-height:1.6;" id="roib"></div>
+                    </div>
+
+                    <div class="glass-light fu" style="padding:32px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+                        <div>
+                            <h3 style="font-family:var(--font-alt); font-size:28px; font-weight:900; margin-bottom:8px; color:var(--text-dark); letter-spacing:-0.5px;">Próximo passo: Ação.</h3>
+                            <p style="color:var(--text-muted); font-size:15px; max-width:400px; font-weight:500;">Uma cópia dos dados foi enviada por e-mail. Agende com nosso especialista ou faça o download do relatório completo em PDF.</p>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:12px; min-width: 200px;">
+                            <a id="whatsLink" class="btn btn-primary" target="_blank"><i data-lucide="message-circle"></i> Falar com Consultor</a>
+                            <button class="btn btn-outline" onclick="baixarPDF()"><i data-lucide="download"></i> Baixar Relatório (PDF)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--JavaScript -->
+    <script src="./js/script.js"></script>
+</body>
+</html>
